@@ -43,6 +43,10 @@ zstyle ':completion:*:descriptions' format '[%d]'            # group names in fz
 zstyle ':completion:*:git-checkout:*' sort false
 zstyle ':completion:*' menu no                               # fzf-tab draws the menu
 zstyle ':fzf-tab:*' switch-group '<' '>'                     # instead of F1/F2
+# Same plain look as Ctrl-R, Ctrl-T and :Files: use FZF_DEFAULT_OPTS (--no-color)
+# instead of fzf's own colours, and no colour per completion group
+zstyle ':fzf-tab:*' use-fzf-default-opts yes
+zstyle ':fzf-tab:*' group-colors $'\e[0m'
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --group-directories-first $realpath'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza -1 --group-directories-first $realpath'
 # }}}
