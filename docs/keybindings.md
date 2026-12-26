@@ -35,7 +35,7 @@ Every custom keybinding in these dotfiles, by tool. Back to the [README](../READ
 | --- | --- |
 | `z name` | Jump to the most used folder matching `name` (zoxide) |
 | `ls`, `ll`, `la`, `lt` | List; long with git status; with hidden files; tree two levels deep (eza) |
-| `cat file` | Print with syntax colour (bat) |
+| `bat file` | Read a file with syntax colour and line numbers |
 | `g` | `git` |
 | `reload` | Restart the shell after changing `.zshrc` |
 | A folder name | `cd` into it |

@@ -28,7 +28,7 @@ Open a new terminal tab to start using the setup. Settings for one machine only 
 | [fzf](https://github.com/junegunn/fzf) | Fuzzy finding in the shell (`Ctrl-T`, `Ctrl-R`, `Alt-C`, `Tab`) and in Vim |
 | [fd](https://github.com/sharkdp/fd), [ripgrep](https://github.com/BurntSushi/ripgrep) | File and text search for fzf and Vim, respecting `.gitignore` |
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | `z name` jumps to folders you use often |
-| [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat) | `ls` with git status; `cat` with syntax colour |
+| [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat) | `ls` with git status; `bat file` to read a file with syntax colour |
 | [delta](https://github.com/dandavison/delta) | Git diffs with line numbers |
 | [chruby](https://github.com/postmodern/chruby) | Ruby versions; the newest in `~/.rubies` unless a project sets `.ruby-version` |
 
@@ -39,9 +39,9 @@ Everything uses the terminal's own 16 colours, so the terminal profile alone set
 ### Zsh plugins
 
 - `.zsh/zsh-autosuggestions` — https://github.com/zsh-users/zsh-autosuggestions
-- `.zsh/zsh-syntax-highlighting` — https://github.com/zsh-users/zsh-syntax-highlighting (fallback when `fast-syntax-highlighting` is missing)
+- `.zsh/zsh-syntax-highlighting` — https://github.com/zsh-users/zsh-syntax-highlighting (kept, not loaded: typed commands stay plain)
 - `.zsh/zsh-autocomplete` — https://github.com/marlonrichert/zsh-autocomplete (kept, not loaded: it clashes with `fzf-tab` over `Tab`)
-- `.zsh/fast-syntax-highlighting` — https://github.com/zdharma-continuum/fast-syntax-highlighting
+- `.zsh/fast-syntax-highlighting` — https://github.com/zdharma-continuum/fast-syntax-highlighting (kept, not loaded: typed commands stay plain)
 - `.zsh/zsh-completions` — https://github.com/zsh-users/zsh-completions
 - `.zsh/fzf-tab` — https://github.com/Aloxaf/fzf-tab
 
