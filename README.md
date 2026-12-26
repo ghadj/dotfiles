@@ -1,22 +1,19 @@
-# dotfiles
+# Dotfiles
 
-Personal config files for macOS development with `zsh`, `tmux`, and `vim`/`neovim`.
+Personal configuration files for macOS development with Zsh, tmux and Vim/Neovim.
+
+**Tool** · 2019–2026 · Shell · Vim script · MIT
 
 ## Overview
 
-This repository includes:
+Shell, terminal multiplexer and editor configuration, kept in one place so a new machine can be set up in a few commands. Plugins are pinned as Git submodules, and every custom keybinding is listed in the cheat sheet below.
 
-- `.zshrc` for shell configuration and plugin loading
-- `.tmux.conf` for terminal multiplexer navigation and pane management
-- `.vimrc` for Vim/Neovim keybindings, UI settings, and plugin mappings
-- Git submodules for Zsh and Vim plugins
-
-## Setup
+## Getting started
 
 1. Clone this repository:
 
 ```bash
-git clone https://github.com/<you>/dotfiles.git ~/dotfiles
+git clone https://github.com/ghadj/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
@@ -49,6 +46,12 @@ source ~/.zshrc
 ```
 
 6. Open Neovim/Vim and make sure plugins are available. The plugin directories are managed as git submodules.
+
+### Notes
+
+- The Zsh config uses `~/.zsh` for plugin directories.
+- The Vim config relies on runtime path packages under `.vim/pack/3rd-party/start`.
+- `fzf` must be installed for shell and Vim fuzzy search integration.
 
 ## Git Submodule Plugins
 
@@ -185,9 +188,23 @@ Leader key: `,`
 | Open `~/buffer.md` | `,x` |
 | Toggle paste mode | `,pp` |
 
-## Notes
+## Repository structure
 
-- The Zsh config uses `~/.zsh` for plugin directories.
-- The Vim config relies on runtime path packages under `.vim/pack/3rd-party/start`.
-- `fzf` must be installed for shell and Vim fuzzy search integration.
+```
+.zshrc        shell configuration and plugin loading
+.tmux.conf    tmux navigation and pane management
+.vimrc        Vim/Neovim keybindings, UI settings and plugin mappings
+.config/nvim  link to .vim, so Neovim shares the Vim setup
+.vim/         colour scheme, init.vim (link to .vimrc) and plugins (submodules)
+.zsh/         Zsh plugins (submodules)
+```
 
+The `termux` branch keeps an older variant, set up with `setup.sh`, for Termux.
+
+## Context
+
+Developed in 2019 as a personal project and maintained since.
+
+## License
+
+[MIT](LICENSE) © 2019 Georgios Hadjiantonis
