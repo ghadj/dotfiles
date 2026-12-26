@@ -10,56 +10,37 @@ Shell, terminal multiplexer and editor configuration, kept in one place so a new
 
 ## Getting started
 
-1. Clone this repository:
-
 ```bash
 git clone https://github.com/ghadj/dotfiles.git ~/dotfiles
 cd ~/dotfiles
+./install.sh --brew
 ```
 
-2. Initialize submodules:
+`install.sh` fetches the plugins (Git submodules) and links each file into your home folder. A real file already in the way is moved to `<name>.backup`, never deleted, and the script is safe to run again. `--brew` also installs the tools in the [Brewfile](Brewfile); leave it out to link files only.
 
-```bash
-git submodule update --init --recursive
-```
+Open a new terminal tab to start using the setup. Settings for one machine only go in `~/.zshrc.local` and `~/.gitconfig.local`, which are read if present and never committed.
 
-3. Create symlinks for your home directory:
+### Tools
 
-```bash
-ln -sf ~/dotfiles/.zshrc ~/.zshrc
-ln -sf ~/dotfiles/.tmux.conf ~/.tmux.conf
-ln -sf ~/dotfiles/.vimrc ~/.vimrc
-```
+| Tool | Used for |
+| --- | --- |
+| [tmux](https://github.com/tmux/tmux), [Neovim](https://neovim.io) | Terminal panes and windows; editor |
+| [fzf](https://github.com/junegunn/fzf) | Fuzzy finding in the shell (`Ctrl-T`, `Ctrl-R`, `Alt-C`, `Tab`) and in Vim |
+| [fd](https://github.com/sharkdp/fd), [ripgrep](https://github.com/BurntSushi/ripgrep) | File and text search for fzf and Vim, respecting `.gitignore` |
+| [zoxide](https://github.com/ajeetdsouza/zoxide) | `z name` jumps to folders you use often |
+| [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat) | `ls` with git status; `cat` with syntax colour |
+| [delta](https://github.com/dandavison/delta) | Git diffs with line numbers |
+| [chruby](https://github.com/postmodern/chruby) | Ruby versions; the newest in `~/.rubies` unless a project sets `.ruby-version` |
 
-4. Install required tools if needed:
-
-- `zsh`
-- `fzf`
-- `neovim` or `vim`
-- `zoxide` (optional)
-- `chruby` / Ruby (optional if you use Ruby switching)
-
-5. Reload Zsh:
-
-```bash
-source ~/.zshrc
-```
-
-6. Open Neovim/Vim and make sure plugins are available. The plugin directories are managed as git submodules.
-
-### Notes
-
-- The Zsh config uses `~/.zsh` for plugin directories.
-- The Vim config relies on runtime path packages under `.vim/pack/3rd-party/start`.
-- `fzf` must be installed for shell and Vim fuzzy search integration.
+Everything uses the terminal's own 16 colours, so the terminal profile alone sets the look.
 
 ## Git Submodule Plugins
 
 ### Zsh plugins
 
 - `.zsh/zsh-autosuggestions` — https://github.com/zsh-users/zsh-autosuggestions
-- `.zsh/zsh-syntax-highlighting` — https://github.com/zsh-users/zsh-syntax-highlighting
-- `.zsh/zsh-autocomplete` — https://github.com/marlonrichert/zsh-autocomplete
+- `.zsh/zsh-syntax-highlighting` — https://github.com/zsh-users/zsh-syntax-highlighting (fallback when `fast-syntax-highlighting` is missing)
+- `.zsh/zsh-autocomplete` — https://github.com/marlonrichert/zsh-autocomplete (kept, not loaded: it clashes with `fzf-tab` over `Tab`)
 - `.zsh/fast-syntax-highlighting` — https://github.com/zdharma-continuum/fast-syntax-highlighting
 - `.zsh/zsh-completions` — https://github.com/zsh-users/zsh-completions
 - `.zsh/fzf-tab` — https://github.com/Aloxaf/fzf-tab
@@ -75,18 +56,23 @@ source ~/.zshrc
 
 ## Keybindings
 
-All custom keybindings for tmux, Zsh and Vim/Neovim are listed in **[docs/keybindings.md](docs/keybindings.md)**.
+All custom keybindings, shell commands and Git aliases are listed in **[docs/keybindings.md](docs/keybindings.md)**.
 
 ## Repository structure
 
 ```
-.zshrc        shell configuration and plugin loading
-.tmux.conf    tmux navigation and pane management
-.vimrc        Vim/Neovim keybindings, UI settings and plugin mappings
-.config/nvim  link to .vim, so Neovim shares the Vim setup
-.vim/         colour scheme, init.vim (link to .vimrc) and plugins (submodules)
-.zsh/         Zsh plugins (submodules)
-docs/keybindings.md   all custom keybindings
+install.sh          links everything into ~ and fetches plugins
+Brewfile            tools the setup uses
+.zprofile           PATH for login shells (Homebrew, Docker, pipx)
+.zshrc              history, completion, prompt, aliases and plugin loading
+.tmux.conf          tmux navigation and pane management
+.vimrc              Vim/Neovim keybindings, UI settings and plugin mappings
+.gitconfig          identity, delta, aliases and defaults
+.config/git/ignore  files Git ignores in every repository
+.config/nvim        link to .vim, so Neovim shares the Vim setup
+.vim/               colour scheme, init.vim (link to .vimrc) and plugins (submodules)
+.zsh/               Zsh plugins (submodules)
+docs/keybindings.md all custom keybindings and commands
 ```
 
 The `termux` branch keeps an older variant, set up with `setup.sh`, for Termux.
