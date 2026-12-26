@@ -2,3 +2,15 @@
 
 **/.claude/.cc-writes/
 **/.claude/settings.local.json
+
+# Secrets, in every repository. Already tracked files are not affected.
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ecdsa
+id_ed25519
+id_dsa
