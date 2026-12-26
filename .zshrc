@@ -92,7 +92,6 @@ if command -v eza &>/dev/null; then
     alias la='eza -la --git --group-directories-first'
     alias lt='eza --tree --level=2 --git-ignore'
 fi
-command -v bat &>/dev/null && alias cat='bat --paging=never --style=plain'
 
 alias g='git'
 alias reload='exec zsh'
@@ -120,14 +119,12 @@ command -v fzf &>/dev/null && source <(fzf --zsh)
 # zsh-autocomplete is kept as a submodule but not loaded: it takes over Tab
 # and needs compinit removed, which clashes with fzf-tab.
 
-# 4. Syntax highlighting wraps the widgets above, so it loads after them
-if [[ -f ~/.zsh/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh ]]; then
-    source ~/.zsh/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
-elif [[ -f ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-    source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
+# Syntax highlighting is kept as submodules but not loaded, so typed
+# commands stay in the terminal's plain text colour. To turn it back on,
+# source ~/.zsh/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+# here, after the plugins above and before zoxide.
 
-# 5. zoxide last, as it asks: `z name` jumps to a folder you use often
+# 4. zoxide last, as it asks: `z name` jumps to a folder you use often
 command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
 # }}}
 
