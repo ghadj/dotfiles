@@ -1,66 +1,133 @@
-# Environment Variables & Core Exports {{{
+# Environment {{{
 export EDITOR=nvim
-export FZF_DEFAULT_OPTS='--no-color'
+export VISUAL=nvim
 export SSL_CERT_FILE="/opt/homebrew/etc/ca-certificates/cert.pem"
+
+# fzf: plain colours; fd lists files so .gitignore is respected (also used by :Files in Vim)
+export FZF_DEFAULT_OPTS='--no-color'
+if command -v fd &>/dev/null; then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+fi
+
+# bat and delta use the terminal's own 16 colours
+export BAT_THEME=ansi
 # }}}
 
-# System Completion Base & FPATH Extensions {{{
-# Register custom completion definitions before executing compinit initialization
-if [[ -d ~/.zsh/zsh-completions/src ]]; then
-    fpath=(~/.zsh/zsh-completions/src $fpath)
-fi
+# History and options {{{
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt extended_history       # save time and duration of each command
+setopt share_history          # every open shell sees the same history
+setopt hist_ignore_all_dups   # keep only the latest copy of a command
+setopt hist_ignore_space      # a command starting with a space is not saved
+setopt hist_reduce_blanks
 
-# Inject Docker CLI completions safely into the system path vector
-if [[ -d /Users/george/.docker/completions ]]; then
-    fpath=(/Users/george/.docker/completions $fpath)
-fi
+setopt auto_cd                # type a folder name to cd into it
+setopt interactive_comments   # allow # comments at the prompt
+setopt no_beep
+# }}}
 
-# Initialize Zsh Completion Engine
+# Completion {{{
+# Extra definitions must be on fpath before compinit
+[[ -d ~/.zsh/zsh-completions/src ]] && fpath=(~/.zsh/zsh-completions/src $fpath)
+[[ -d ~/.docker/completions ]] && fpath=(~/.docker/completions $fpath)
+
 autoload -Uz compinit
 compinit
+
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'   # case-insensitive
+zstyle ':completion:*:descriptions' format '[%d]'            # group names in fzf-tab
+zstyle ':completion:*:git-checkout:*' sort false
+zstyle ':completion:*' menu no                               # fzf-tab draws the menu
+zstyle ':fzf-tab:*' switch-group '<' '>'                     # instead of F1/F2
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --group-directories-first $realpath'
+zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza -1 --group-directories-first $realpath'
 # }}}
 
-# Compiler & Runtime Managers {{{
+# Prompt {{{
+# Folder, git branch (● unstaged, + staged), time of slow commands;
+# then › on its own line, red when the last command failed.
+# A blank line separates each command from the one before.
+autoload -Uz vcs_info add-zsh-hook
+zmodload zsh/datetime
+setopt prompt_subst
+
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' unstagedstr ' %F{yellow}●%f'
+zstyle ':vcs_info:git:*' stagedstr ' %F{green}+%f'
+zstyle ':vcs_info:git:*' formats '  %F{8}%b%f%u%c'
+zstyle ':vcs_info:git:*' actionformats '  %F{8}%b · %a%f%u%c'
+
+_prompt_preexec() { _prompt_start=$EPOCHREALTIME }
+_prompt_precmd() {
+    vcs_info
+    _prompt_took=''
+    if [[ -n $_prompt_start ]]; then
+        local secs=$(( EPOCHREALTIME - _prompt_start ))
+        (( secs >= 2 )) && _prompt_took="  %F{8}$(printf '%.1fs' $secs)%f"
+        unset _prompt_start
+    fi
+    [[ -n $_prompt_ready ]] && print   # no blank line above the first prompt
+    _prompt_ready=1
+}
+add-zsh-hook preexec _prompt_preexec
+add-zsh-hook precmd _prompt_precmd
+
+PROMPT='%B%~%b${vcs_info_msg_0_}${_prompt_took}
+%(?..%F{red})›%f '
+# }}}
+
+# Aliases {{{
+if command -v eza &>/dev/null; then
+    alias ls='eza --group-directories-first'
+    alias ll='eza -l --git --group-directories-first'
+    alias la='eza -la --git --group-directories-first'
+    alias lt='eza --tree --level=2 --git-ignore'
+fi
+command -v bat &>/dev/null && alias cat='bat --paging=never --style=plain'
+
+alias g='git'
+alias reload='exec zsh'
+# }}}
+
+# Ruby {{{
 if [[ -f /opt/homebrew/opt/chruby/share/chruby/chruby.sh ]]; then
     source /opt/homebrew/opt/chruby/share/chruby/chruby.sh
     source /opt/homebrew/opt/chruby/share/chruby/auto.sh
-    chruby ruby-3.4.0
-fi
-
-# Initialize Zoxide (Smarter directory jumping engine)
-if command -v zoxide &> /dev/null; then
-    eval "$(zoxide init zsh)"
+    # Use the newest Ruby in ~/.rubies; a project's .ruby-version still wins (auto.sh)
+    (( ${#RUBIES} )) && chruby "${RUBIES[-1]:t}"
 fi
 # }}}
 
-# Asynchronous Inputs & Plugins {{{
+# Plugins (order matters) {{{
+# 1. fzf key bindings: Ctrl-T files, Ctrl-R history, Alt-C folders
+command -v fzf &>/dev/null && source <(fzf --zsh)
 
-# Advanced Fuzzy Tab Completion Layout (Must be loaded immediately after compinit)
-if [[ -f ~/.zsh/fzf-tab/fzf-tab.plugin.zsh ]]; then
-    source ~/.zsh/fzf-tab/fzf-tab.plugin.zsh
-fi
+# 2. fzf-tab: after compinit and fzf, so it is the last to bind Tab
+[[ -f ~/.zsh/fzf-tab/fzf-tab.plugin.zsh ]] && source ~/.zsh/fzf-tab/fzf-tab.plugin.zsh
 
-# Inline Fish-like History Suggestions
-if [[ -f ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-    source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
-fi
+# 3. History suggestions while typing (→ accepts)
+[[ -f ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-# Pure binary evaluation (Executed once)
-if command -v fzf &>/dev/null; then
-    source <(fzf --zsh)
-fi
+# zsh-autocomplete is kept as a submodule but not loaded: it takes over Tab
+# and needs compinit removed, which clashes with fzf-tab.
 
-# Real-time Auto-completion Menu Engine
-# if [[ -f ~/.zsh/zsh-autocomplete/zsh-autocomplete.plugin.zsh ]]; then
-#     source ~/.zsh/zsh-autocomplete/zsh-autocomplete.plugin.zsh
-# fi
-
-# ABSOLUTE LAST: Highlighting wraps all previously bound ZLE widgets
+# 4. Syntax highlighting wraps the widgets above, so it loads after them
 if [[ -f ~/.zsh/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh ]]; then
     source ~/.zsh/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
 elif [[ -f ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
     source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
+
+# 5. zoxide last, as it asks: `z name` jumps to a folder you use often
+command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
 # }}}
+
+# Machine-only settings, not in the repo
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # vim:foldmethod=marker:foldlevel=0

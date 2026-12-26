@@ -20,14 +20,44 @@ Every custom keybinding in these dotfiles, by tool. Back to the [README](../READ
 
 ## Zsh
 
-| Feature | Description |
+| Action | Keys |
 | --- | --- |
-| `source <(fzf --zsh)` | Load `fzf` shell integration |
-| `zsh-autocomplete` | Smart inline completion |
-| `zsh-autosuggestions` | History suggestions while typing |
-| `fast-syntax-highlighting` / `zsh-syntax-highlighting` | Typed command highlighting |
-| `zsh-completions` | Extended completion definitions |
-| `fzf-tab` | Fuzzy completion on `Tab` |
+| Complete in a fuzzy list (fzf-tab) | `Tab` |
+| Switch completion group | `<`, `>` |
+| Accept the grey history suggestion | `→` |
+| Find a file and insert its path (fzf) | `Ctrl-T` |
+| Search history (fzf) | `Ctrl-R` |
+| Find a folder and cd into it (fzf) | `Alt-C` |
+
+### Commands
+
+| Command | Does |
+| --- | --- |
+| `z name` | Jump to the most used folder matching `name` (zoxide) |
+| `ls`, `ll`, `la`, `lt` | List; long with git status; with hidden files; tree two levels deep (eza) |
+| `cat file` | Print with syntax colour (bat) |
+| `g` | `git` |
+| `reload` | Restart the shell after changing `.zshrc` |
+| A folder name | `cd` into it |
+
+### Prompt
+
+```
+~/Dev/motley-chess  land ● +  3.1s
+›
+```
+
+Folder, git branch, `●` unstaged and `+` staged changes, and how long the last command took when it took 2 s or more. The `›` turns red when the last command failed.
+
+## Git
+
+| Alias | Does |
+| --- | --- |
+| `git st` | Short status with branch |
+| `git lg` | Last 20 commits as a graph |
+| `git last` | Last commit with changed files |
+
+Diffs open in delta, with line numbers; press `n` and `N` to move between files.
 
 ## Vim / Neovim
 
@@ -76,16 +106,13 @@ Leader key: `,`
 
 | Action | Keys |
 | --- | --- |
-| Quote pair | `"` → `""` |
-| Single-quote pair | `'` → `''` |
 | Parentheses pair | `(` → `()` |
 | Brackets pair | `[` → `[]` |
 | Braces pair | `{` → `{}` |
 | Open block with newline | `{<CR>` |
-| Create brace block with semicolon | `;<CR>` |
+| Create brace block with semicolon | `{;<CR>` |
 | Move cursor in insert mode | `Ctrl-h`, `Ctrl-j`, `Ctrl-k`, `Ctrl-l` |
-| Move to end of line | `Ctrl-e` |
-| Move to last edit position | `Ctrl-y` |
+| Scroll the window one line down, up | `Ctrl-e`, `Ctrl-y` |
 
 ### EasyMotion mappings
 

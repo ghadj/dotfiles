@@ -115,8 +115,6 @@ nnoremap <leader>cd :cd %:p:h<CR>:pwd<CR>
 nnoremap 0 ^
 
 " Insert Mode Helpers 
-inoremap " ""<left>
-inoremap ' ''<left>
 inoremap ( ()<left>
 inoremap [ []<left>
 inoremap { {}<left>
