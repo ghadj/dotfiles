@@ -1,0 +1,116 @@
+# Keybindings
+
+Every custom keybinding in these dotfiles, by tool. Back to the [README](../README.md).
+
+## Tmux
+
+| Action | Keys |
+| --- | --- |
+| Prefix | `Ctrl-b` |
+| Secondary prefix | `Ctrl-s` |
+| Split vertical | `|` |
+| Split horizontal | `-` |
+| Pane navigation | `h`, `j`, `k`, `l` |
+| Window navigation | `Ctrl-h`, `Ctrl-l` |
+| Resize pane | `H`, `J`, `K`, `L` |
+| Sync panes | `a` |
+| Enter copy mode | `/` |
+| Break pane into new window | `b` |
+| Reload config | `R` |
+
+## Zsh
+
+| Feature | Description |
+| --- | --- |
+| `source <(fzf --zsh)` | Load `fzf` shell integration |
+| `zsh-autocomplete` | Smart inline completion |
+| `zsh-autosuggestions` | History suggestions while typing |
+| `fast-syntax-highlighting` / `zsh-syntax-highlighting` | Typed command highlighting |
+| `zsh-completions` | Extended completion definitions |
+| `fzf-tab` | Fuzzy completion on `Tab` |
+
+## Vim / Neovim
+
+Leader key: `,`
+
+### File, search, and buffer navigation
+
+| Action | Keys |
+| --- | --- |
+| Save file | `,w` |
+| Save as sudo | `w!!` |
+| Open fuzzy file finder | `,f` (`:Files`) |
+| Search with ripgrep | `,g` (`:Rg`) |
+| List buffers | `,bb` (`:Buffers`) |
+| History | `,h` (`:History`) |
+| Close buffer | `,bc` |
+| Close all buffers | `,ba` |
+| Next buffer | `,bn` |
+| Previous buffer | `,bp` |
+
+### Search and editing
+
+| Action | Keys |
+| --- | --- |
+| Start search | `space` |
+| Reverse search | `Ctrl-space` |
+| Clear search highlighting | `, <CR>` |
+| Search selected text literally | `*` (visual mode) |
+| Toggle fold | `+` |
+| Create fold | `zf` (visual mode) |
+
+### Tabs and window commands
+
+| Action | Keys |
+| --- | --- |
+| New tab | `,tn` |
+| Keep only current tab | `,to` |
+| Close tab | `,tc` |
+| Move tab | `,tm` |
+| Toggle last tab | `,tl` |
+| Open tab edit in current directory | `,te` |
+| Change current file directory | `,cd` |
+| Jump to first non-blank char | `0` |
+
+### Insert-mode helpers
+
+| Action | Keys |
+| --- | --- |
+| Quote pair | `"` → `""` |
+| Single-quote pair | `'` → `''` |
+| Parentheses pair | `(` → `()` |
+| Brackets pair | `[` → `[]` |
+| Braces pair | `{` → `{}` |
+| Open block with newline | `{<CR>` |
+| Create brace block with semicolon | `;<CR>` |
+| Move cursor in insert mode | `Ctrl-h`, `Ctrl-j`, `Ctrl-k`, `Ctrl-l` |
+| Move to end of line | `Ctrl-e` |
+| Move to last edit position | `Ctrl-y` |
+
+### EasyMotion mappings
+
+| Action | Keys |
+| --- | --- |
+| Jump to any character globally | `,es` |
+| Jump to any word globally | `,ew` |
+| Jump to a line | `,ej` |
+| Advanced 2-character search | `,e/` |
+
+### Spell and editing helpers
+
+| Action | Keys |
+| --- | --- |
+| Toggle spell checking | `,ss` |
+| Next spelling error | `,sn` |
+| Previous spelling error | `,sp` |
+| Add word to spell file | `,sa` |
+| Suggest correction | `,sr` |
+
+### Miscellaneous
+
+| Action | Keys |
+| --- | --- |
+| Run make and refresh quickfix | `,m` |
+| Open `~/buffer` | `,q` |
+| Open `~/buffer.md` | `,x` |
+| Toggle paste mode | `,pp` |
