@@ -21,4 +21,4 @@ jobs:
         run: zsh -n .zshrc .zprofile
 
       - name: Shell scripts pass shellcheck
-        run: shellcheck install.sh update.sh
+        run: shellcheck install.sh update.sh macos.sh

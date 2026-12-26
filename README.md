@@ -18,7 +18,7 @@ cd ~/dotfiles
 
 `install.sh` fetches the plugins (Git submodules) and links each file into your home folder. A real file already in the way is moved to `<name>.backup`, never deleted, and the script is safe to run again. `--brew` also installs the tools in the [Brewfile](Brewfile); leave it out to link files only.
 
-Open a new terminal tab to start using the setup. On a new Mac, add your GitHub SSH key to the agent once, with its passphrase saved in the keychain: `ssh-add --apple-use-keychain ~/.ssh/id_rsa_github`. Settings for one machine only go in `~/.zshrc.local` and `~/.gitconfig.local`, which are read if present and never committed.
+Open a new terminal tab to start using the setup. On a new Mac, `./macos.sh` also applies the system settings (Finder, scrolling, Dock) and imports the Terminal profile "Homebrew (dotfiles)" as the default. Add your GitHub SSH key to the agent once, with its passphrase saved in the keychain: `ssh-add --apple-use-keychain ~/.ssh/id_rsa_github`. Settings for one machine only go in `~/.zshrc.local` and `~/.gitconfig.local`, which are read if present and never committed.
 
 ### Keeping up to date
 
@@ -67,6 +67,8 @@ All custom keybindings, shell commands and Git aliases are listed in **[docs/key
 ```
 install.sh          links everything into ~ and fetches plugins
 update.sh           updates plugins and tools; commits nothing
+macos.sh            macOS settings and the Terminal profile, for a new Mac
+macos/              the Terminal profile, exported as it is on this Mac
 .github/workflows   checks on every push and pull request
 Brewfile            tools the setup uses
 .zprofile           PATH for login shells (Homebrew, Docker, pipx)
