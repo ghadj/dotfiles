@@ -20,6 +20,10 @@ cd ~/dotfiles
 
 Open a new terminal tab to start using the setup. On a new Mac, add your GitHub SSH key to the agent once, with its passphrase saved in the keychain: `ssh-add --apple-use-keychain ~/.ssh/id_rsa_github`. Settings for one machine only go in `~/.zshrc.local` and `~/.gitconfig.local`, which are read if present and never committed.
 
+### Keeping up to date
+
+`./update.sh` moves every plugin to its latest version and installs or upgrades the tools in the Brewfile. It commits nothing: review the changes with `git diff --submodule`, try them, then commit. Every push and pull request is checked on GitHub: the Zsh files must parse and the shell scripts must pass [ShellCheck](https://www.shellcheck.net).
+
 ### Tools
 
 | Tool | Used for |
@@ -62,6 +66,8 @@ All custom keybindings, shell commands and Git aliases are listed in **[docs/key
 
 ```
 install.sh          links everything into ~ and fetches plugins
+update.sh           updates plugins and tools; commits nothing
+.github/workflows   checks on every push and pull request
 Brewfile            tools the setup uses
 .zprofile           PATH for login shells (Homebrew, Docker, pipx)
 .zshrc              history, completion, prompt, aliases and plugin loading
