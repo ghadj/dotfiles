@@ -95,6 +95,19 @@ fi
 
 alias g='git'
 alias reload='exec zsh'
+
+# t [name]: open or return to a tmux session for this project, named after
+# the folder (. and : become -, as tmux reads them as window and pane)
+t() {
+    local name=${1:-${PWD:t}}
+    name=${name//[.:]/-}
+    if [[ -n $TMUX ]]; then
+        tmux has-session -t "=$name" 2>/dev/null || tmux new-session -d -s "$name" -c "$PWD"
+        tmux switch-client -t "=$name"
+    else
+        tmux new-session -A -s "$name" -c "$PWD"
+    fi
+}
 # }}}
 
 # Ruby {{{

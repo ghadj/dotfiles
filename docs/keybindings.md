@@ -36,6 +36,7 @@ Every custom keybinding in these dotfiles, by tool. Back to the [README](../READ
 | `z name` | Jump to the most used folder matching `name` (zoxide) |
 | `ls`, `ll`, `la`, `lt` | List; long with git status; with hidden files; tree two levels deep (eza) |
 | `bat file` | Read a file with syntax colour and line numbers |
+| `t [name]` | Open or return to a tmux session for this folder (or `name`); inside tmux, switch to it |
 | `g` | `git` |
 | `reload` | Restart the shell after changing `.zshrc` |
 | A folder name | `cd` into it |

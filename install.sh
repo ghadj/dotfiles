@@ -17,6 +17,8 @@ LINKS=(
     .gitconfig
     .config/nvim
     .config/git/ignore
+    .config/gh/config.yml
+    .ssh/config
 )
 
 link() {

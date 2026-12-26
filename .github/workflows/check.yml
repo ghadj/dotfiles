@@ -1,0 +1,24 @@
+name: Check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install zsh
+        run: sudo apt-get update -q && sudo apt-get install -y -q zsh
+
+      - name: Zsh files parse
+        run: zsh -n .zshrc .zprofile
+
+      - name: Shell scripts pass shellcheck
+        run: shellcheck install.sh update.sh macos.sh
