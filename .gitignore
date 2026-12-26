@@ -1,2 +1,7 @@
 .DS_Store
 .netrwhist
+
+# Never commit secrets: SSH keys and the GitHub CLI login
+.ssh/*
+!.ssh/config
+.config/gh/hosts.yml

@@ -18,7 +18,7 @@ cd ~/dotfiles
 
 `install.sh` fetches the plugins (Git submodules) and links each file into your home folder. A real file already in the way is moved to `<name>.backup`, never deleted, and the script is safe to run again. `--brew` also installs the tools in the [Brewfile](Brewfile); leave it out to link files only.
 
-Open a new terminal tab to start using the setup. Settings for one machine only go in `~/.zshrc.local` and `~/.gitconfig.local`, which are read if present and never committed.
+Open a new terminal tab to start using the setup. On a new Mac, add your GitHub SSH key to the agent once, with its passphrase saved in the keychain: `ssh-add --apple-use-keychain ~/.ssh/id_rsa_github`. Settings for one machine only go in `~/.zshrc.local` and `~/.gitconfig.local`, which are read if present and never committed.
 
 ### Tools
 
@@ -69,6 +69,8 @@ Brewfile            tools the setup uses
 .vimrc              Vim/Neovim keybindings, UI settings and plugin mappings
 .gitconfig          identity, delta, aliases and defaults
 .config/git/ignore  files Git ignores in every repository
+.config/gh          GitHub CLI settings (SSH, aliases); never the login token
+.ssh/config         SSH client settings: keychain, GitHub key; never the keys
 .config/nvim        link to .vim, so Neovim shares the Vim setup
 .vim/               colour scheme, init.vim (link to .vimrc) and plugins (submodules)
 .zsh/               Zsh plugins (submodules)
