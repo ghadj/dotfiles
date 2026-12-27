@@ -22,7 +22,7 @@ Open a new terminal tab to start using the setup. On a new Mac, `./macos.sh` als
 
 ### Keeping up to date
 
-`./update.sh` moves every plugin to its latest version and installs or upgrades the tools in the Brewfile. It commits nothing: review the changes with `git diff --submodule`, try them, then commit. Every push and pull request is checked on GitHub: the Zsh files must parse and the shell scripts must pass [ShellCheck](https://www.shellcheck.net).
+`./update.sh` moves every plugin to its latest version in a separate worktree, on a new `build/update-plugins-…` branch. Plugins run straight from this folder (`~/.zsh` and `~/.vim` link here), so the live checkout only changes once that branch is reviewed with `git diff --submodule=diff`, merged and pulled; the script prints each step. `./update.sh --brew` also upgrades the tools in the Brewfile, which take effect at once. Every push and pull request is checked on GitHub: the Zsh files must parse and the shell scripts must pass [ShellCheck](https://www.shellcheck.net).
 
 ### Tools
 
@@ -66,7 +66,7 @@ All custom keybindings, shell commands and Git aliases are listed in **[docs/key
 
 ```
 install.sh          links everything into ~ and fetches plugins
-update.sh           updates plugins and tools; commits nothing
+update.sh           updates plugins in a separate worktree for review
 macos.sh            macOS settings and the Terminal profile, for a new Mac
 macos/              the Terminal profile, exported as it is on this Mac
 .github/workflows   checks on every push and pull request
