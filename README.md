@@ -11,14 +11,14 @@ Shell, terminal multiplexer and editor configuration, kept in one place so a new
 ## Getting started
 
 ```bash
-git clone https://github.com/ghadj/dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone https://github.com/ghadj/dotfiles.git ~/Repos/ghadj/dotfiles
+cd ~/Repos/ghadj/dotfiles
 ./install.sh --brew
 ```
 
 `install.sh` fetches the plugins (Git submodules) and links each file into your home folder. A real file already in the way is moved to `<name>.backup`, never deleted, and the script is safe to run again. `--brew` also installs the tools in the [Brewfile](Brewfile); leave it out to link files only.
 
-Open a new terminal tab to start using the setup. On a new Mac, `./macos.sh` also applies the system settings (Finder, scrolling, Dock) and imports the Terminal profile "Homebrew (dotfiles)" as the default. Add your GitHub SSH key to the agent once, with its passphrase saved in the keychain: `ssh-add --apple-use-keychain ~/.ssh/id_rsa_github`. Settings for one machine only go in `~/.zshrc.local` and `~/.gitconfig.local`, which are read if present and never committed.
+Open a new terminal tab to start using the setup. On a new Mac, `./macos.sh` also applies the system settings (Finder, scrolling, Dock) and imports the Terminal profile "Homebrew (dotfiles)" as the default. Add your GitHub SSH key to the agent once, with its passphrase saved in the keychain: `ssh-add --apple-use-keychain ~/.ssh/id_rsa_github`. Repositories live in `~/Repos/<owner>/<repo>`, outside the iCloud-synced Desktop and Documents; `repos` and `r` work across them. Settings for one machine only go in `~/.zshrc.local` and `~/.gitconfig.local`, which are read if present and never committed.
 
 ### Keeping up to date
 

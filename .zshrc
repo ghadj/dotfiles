@@ -110,6 +110,72 @@ t() {
 }
 # }}}
 
+# Repositories {{{
+# Every checkout is ~/Repos/<owner>/<repo>, named as on GitHub; never in
+# Desktop or Documents, which sync to iCloud (the hub's docs/machine.md)
+REPOS=~/Repos
+
+# r [query]: jump to a repository, picked with fzf (a single match jumps at once)
+r() {
+    local d
+    d=$(cd $REPOS && print -l */*(/N) | fzf --query="$*" --select-1 --exit-0) && cd "$REPOS/$d"
+}
+
+# repos        one line per checkout: branch, ↑ ahead, ↓ behind, ● changed files
+# repos fetch  fetch every checkout at once, then show the table
+# repos clone  clone the hub's tracked projects that are missing (blobless)
+repos() {
+    local d line n repo dir hub=$REPOS/ghadj/github-private
+    local -a ab
+    case ${1:-status} in
+    status)
+        local -a names branches marks
+        local i w1=0 w2=0
+        for d in $REPOS/*/*(/N); do
+            [[ -e $d/.git ]] || continue
+            names+=(${d#$REPOS/})
+            branches+=(${$(git -C $d branch --show-current):-(detached)})
+            ab=($(git -C $d rev-list --left-right --count HEAD...@{u} 2>/dev/null))
+            line=
+            if (( $#ab )); then
+                (( ab[1] )) && line+=" ↑$ab[1]"
+                (( ab[2] )) && line+=" ↓$ab[2]"
+            else
+                line+=" %F{8}no upstream%f"
+            fi
+            n=$(git -C $d status --porcelain | wc -l)
+            (( n )) && line+=" %F{yellow}●${n// /}%f"
+            marks+=("$line")
+            (( $#names[-1] > w1 )) && w1=$#names[-1]
+            (( $#branches[-1] > w2 )) && w2=$#branches[-1]
+        done
+        for (( i = 1; i <= $#names; i++ )); do
+            print -P -- "${(r:w1+2:)names[i]}%F{8}${(r:w2:)branches[i]}%f$marks[i]"
+        done ;;
+    fetch)
+        ( for d in $REPOS/*/*(/N); do
+            [[ -e $d/.git ]] || continue
+            { git -C $d fetch --quiet --prune 2>/dev/null || print -u2 "repos: could not fetch ${d#$REPOS/}" } &
+          done; wait )
+        repos status ;;
+    clone)
+        [[ -f $hub/projects.json ]] || {
+            print -u2 "repos: clone the hub first: git clone git@github.com:ghadj/.github-private.git $hub"
+            return 1
+        }
+        jq -r '.projects[] | select(.checkout) | "\(.repo) \(.checkout)"' $hub/projects.json |
+        while read -r repo dir; do
+            dir=${dir/#\~/$HOME}
+            [[ -e $dir ]] || git clone --filter=blob:none git@github.com:ghadj/$repo.git $dir </dev/null
+        done ;;
+    *)
+        print -u2 "usage: repos [status|fetch|clone]"
+        return 2 ;;
+    esac
+}
+compdef "_arguments '1:command:(status fetch clone)'" repos
+# }}}
+
 # Ruby {{{
 if [[ -f /opt/homebrew/opt/chruby/share/chruby/chruby.sh ]]; then
     source /opt/homebrew/opt/chruby/share/chruby/chruby.sh
