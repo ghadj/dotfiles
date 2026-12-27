@@ -56,7 +56,6 @@ Everything uses the terminal's own 16 colours, so the terminal profile alone set
 - `.vim/pack/3rd-party/start/vim-fugitive` — https://github.com/tpope/vim-fugitive
 - `.vim/pack/3rd-party/start/vim-surround` — https://github.com/tpope/vim-surround
 - `.vim/pack/3rd-party/start/fzf.vim` — https://github.com/junegunn/fzf.vim
-- `.vim/pack/3rd-party/start/copilot.vim` — https://github.com/github/copilot.vim
 
 ## Keybindings
 
