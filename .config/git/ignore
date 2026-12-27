@@ -1,5 +1,9 @@
 .DS_Store
 
+# Editor leftovers: Vim swap files and backups
+*.sw[a-p]
+*~
+
 **/.claude/.cc-writes/
 **/.claude/settings.local.json
 
