@@ -22,7 +22,7 @@ Open a new terminal tab to start using the setup. On a new Mac, `./macos.sh` als
 
 ### Keeping up to date
 
-`./update.sh` moves every plugin to its latest version in a separate worktree, on a new `build/update-plugins-…` branch. Plugins run straight from this folder (`~/.zsh` and `~/.vim` link here), so the live checkout only changes once that branch is reviewed with `git diff --submodule=diff`, merged and pulled; the script prints each step. `./update.sh --brew` also upgrades the tools in the Brewfile, which take effect at once. Every push and pull request is checked on GitHub: the Zsh files must parse and the shell scripts must pass [ShellCheck](https://www.shellcheck.net).
+`./update.sh` moves every plugin to its latest version in a separate worktree, on a new `build/update-plugins-…` branch. Plugins run straight from this folder (`~/.zsh` and `~/.vim` link here), so the live checkout only changes once that branch is reviewed with `git diff --submodule=diff`, merged and pulled; the script prints each step. `./update.sh --brew` also upgrades the tools in the Brewfile, which take effect at once. Every push and pull request is checked on GitHub: the Zsh files must parse, the shell scripts must pass [ShellCheck](https://www.shellcheck.net), and [Betterleaks](https://github.com/betterleaks/betterleaks) must find no secret anywhere in the history.
 
 ### Tools
 
