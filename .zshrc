@@ -1,7 +1,6 @@
 # Environment {{{
 export EDITOR=nvim
 export VISUAL=nvim
-export SSL_CERT_FILE="/opt/homebrew/etc/ca-certificates/cert.pem"
 
 # fzf: plain colours; fd lists files so .gitignore is respected (also used by :Files in Vim)
 export FZF_DEFAULT_OPTS='--no-color'
