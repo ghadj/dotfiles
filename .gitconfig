@@ -17,6 +17,16 @@
 	autoSetupRemote = true
 [fetch]
 	prune = true
+[transfer]
+	# Check every object fetched, cloned or pushed, so a malformed or hostile
+	# object is refused instead of stored. A repository that trips on old
+	# objects can skip one check: git config fetch.fsck.<msg-id> ignore
+	fsckObjects = true
+[safe]
+	# Use a bare repository only when named (--git-dir), never one found while
+	# searching up from the current folder: a repository can embed a bare one
+	# whose config runs commands.
+	bareRepository = explicit
 [alias]
 	st = status -sb
 	lg = log --oneline --graph --decorate -20
