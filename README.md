@@ -34,6 +34,7 @@ Open a new terminal tab to start using the setup. On a new Mac, `./macos.sh` als
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | `z name` jumps to folders you use often |
 | [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat) | `ls` with git status; `bat file` to read a file with syntax colour |
 | [delta](https://github.com/dandavison/delta) | Git diffs with line numbers |
+| [Betterleaks](https://github.com/betterleaks/betterleaks) | Stops a commit whose staged changes hold a secret (a shared pre-commit hook) |
 | [chruby](https://github.com/postmodern/chruby) | Ruby versions; the newest in `~/.rubies` unless a project sets `.ruby-version` |
 
 Everything uses the terminal's own 16 colours, so the terminal profile alone sets the look.

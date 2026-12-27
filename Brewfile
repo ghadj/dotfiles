@@ -16,6 +16,7 @@ brew "git-delta" # readable git diffs
 # Git and GitHub
 brew "gh"
 brew "git-lfs"
+brew "betterleaks" # stops commits that hold secrets
 
 # Ruby (chruby in .zshrc)
 brew "chruby"
