@@ -8,6 +8,15 @@ if !has('nvim')
     set incsearch                 " Incremental search
     set hlsearch                  " Highlight search matches
     set history=500               " Command history limit
+
+    " Swap and backup files in one private folder, as Neovim does, instead of
+    " next to the file being edited (or in ~ for a new buffer)
+    let s:state = expand('~/.local/state/vim')
+    for s:dir in ['swap', 'backup']
+        call mkdir(s:state . '/' . s:dir, 'p', 0700)
+    endfor
+    let &directory = s:state . '/swap//'
+    let &backupdir = s:state . '/backup//'
 endif
 " }}}
 
