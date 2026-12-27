@@ -12,7 +12,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      # Actions are pinned to a full commit, so a moved tag cannot change what runs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install zsh
         run: sudo apt-get update -q && sudo apt-get install -y -q zsh
@@ -22,3 +25,27 @@ jobs:
 
       - name: Shell scripts pass shellcheck
         run: shellcheck install.sh update.sh macos.sh
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the whole history, not only the last commit
+          persist-credentials: false
+
+      # A fixed release, checked against its published SHA-256 before it runs
+      - name: Install Betterleaks
+        env:
+          VERSION: 2.0.3
+          SHA256: 08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o betterleaks.tar.gz \
+            "https://github.com/betterleaks/betterleaks/releases/download/v${VERSION}/betterleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  betterleaks.tar.gz" | sha256sum -c -
+          tar -xzf betterleaks.tar.gz betterleaks
+          sudo install -m 0755 betterleaks /usr/local/bin/betterleaks
+
+      - name: No secrets in the history
+        run: betterleaks git . --redact --no-banner
