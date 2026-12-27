@@ -1,4 +1,4 @@
-# Tools these dotfiles use. Install with: brew bundle --file ~/dotfiles/Brewfile
+# Tools these dotfiles use. Install with: brew bundle --file ~/Repos/ghadj/dotfiles/Brewfile
 
 # Shell, terminal, editor
 brew "tmux"

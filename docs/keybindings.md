@@ -37,6 +37,10 @@ Every custom keybinding in these dotfiles, by tool. Back to the [README](../READ
 | `ls`, `ll`, `la`, `lt` | List; long with git status; with hidden files; tree two levels deep (eza) |
 | `bat file` | Read a file with syntax colour and line numbers |
 | `t [name]` | Open or return to a tmux session for this folder (or `name`); inside tmux, switch to it |
+| `r [query]` | Jump to a repository in `~/Repos`, picked with fzf; a single match jumps at once |
+| `repos` | One line per repository: branch, `↑` commits to push, `↓` to pull, `●` changed files |
+| `repos fetch` | Fetch every repository at once, then show the table |
+| `repos clone` | Clone the projects tracked in the hub's `projects.json` that are missing |
 | `g` | `git` |
 | `reload` | Restart the shell after changing `.zshrc` |
 | A folder name | `cd` into it |
@@ -44,7 +48,7 @@ Every custom keybinding in these dotfiles, by tool. Back to the [README](../READ
 ### Prompt
 
 ```
-~/Dev/motley-chess  land ● +  3.1s
+~/Repos/ghadj/motley-chess  land ● +  3.1s
 ›
 ```
 
